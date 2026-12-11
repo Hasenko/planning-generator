@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Planning</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <header class="app-header no-print">
+    <h1>Nouveau planning</h1>
+  </header>
+
+  <main>
+    <section id="view-setup" class="card no-print">
+      <form id="setup-form" novalidate autocomplete="off">
+        <div class="field-row">
+          <div class="field">
+            <label for="start-date">Début</label>
+            <input id="start-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="end-date">Fin</label>
+            <input id="end-date" type="date" required>
+          </div>
+        </div>
+        <p id="day-count" class="muted" aria-live="polite"></p>
+        <p id="setup-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary">Créer</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-edit" class="card no-print" hidden>
+      <div class="edit-toolbar">
+        <p id="edit-total" class="muted" aria-live="polite"></p>
+      </div>
+      <div class="table-wrap">
+        <table id="edit-table">
+          <thead><tr id="edit-head"></tr></thead>
+          <tbody id="edit-body"></tbody>
+        </table>
+      </div>
+      <p id="edit-error" class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="add-row" class="secondary">Ajouter une ligne</button>
+        <span class="spacer"></span>
+        <button type="button" id="restart" class="secondary">Recommencer</button>
+        <button type="button" id="finish" class="primary">Finir</button>
+      </div>
+    </section>
+
+    <section id="view-print" hidden>
+      <div class="print-controls no-print">
+        <button type="button" id="back-to-edit" class="secondary">Retour</button>
+        <p class="muted">Ctrl + P pour imprimer. Décochez « En-têtes et pieds de page » dans la fenêtre d'impression.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-head">
+        </div>
+        <table id="print-table">
+          <thead><tr id="print-head"></tr></thead>
+          <tbody id="print-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

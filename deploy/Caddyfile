@@ -1,0 +1,30 @@
+planning.example.org {
+	root * /srv/planning-generator
+	file_server
+
+	# Only the site files are reachable.
+	@private path /tests/* /deploy/* /package.json /README.md /.*
+	respond @private 404
+
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+		Cache-Control "no-cache"
+		-Server
+	}
+
+	# Optional access restriction (hash from `caddy hash-password`):
+	# basic_auth {
+	# 	user <bcrypt-hash>
+	# }
+
+	# No `log` block: Caddy keeps no access log by default.
+}

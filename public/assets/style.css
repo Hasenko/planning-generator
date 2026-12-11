@@ -1,0 +1,127 @@
+:root {
+  --background: #f5f7f8;
+  --surface: #ffffff;
+  --accent: #2e6e8e;
+  --accent-hover: #255a73;
+  --text: #1f2933;
+  --text-muted: #616e7c;
+  --border: #d2d9de;
+  --highlight: #c6efd3;
+  --tint: #dce6f1;
+  --danger: #b3261e;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.app-header, main { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.app-header { padding-top: 24px; }
+h1 { margin: 0 0 16px; font-size: 22px; }
+h2 { margin: 0 0 16px; font-size: 18px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.muted { color: var(--text-muted); margin: 0; }
+.error { color: var(--danger); margin: 12px 0 0; }
+
+.field-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.field { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
+label { font-weight: 600; color: var(--text-muted); }
+
+input[type="date"], input[type="text"] {
+  font: inherit;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: var(--accent-hover); }
+button.secondary { background: transparent; color: var(--text); }
+button.secondary:hover { background: var(--background); }
+
+.actions { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+.spacer { flex: 1; }
+#day-count { margin-top: 12px; }
+
+.edit-toolbar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.table-wrap { overflow-x: auto; }
+
+#edit-table { border-collapse: collapse; width: 100%; }
+#edit-table th, #edit-table td { border-bottom: 1px solid var(--border); padding: 4px 6px; text-align: center; }
+#edit-table th { background: var(--surface); }
+#edit-table td:first-child { white-space: nowrap; text-align: left; padding-left: 10px; }
+#edit-table input[type="text"] { width: 100%; min-width: 84px; text-align: center; background: transparent; font: inherit; }
+#edit-table th input[type="text"] { font-weight: 600; background: var(--surface); }
+#edit-table input[type="checkbox"] { width: 18px; height: 18px; }
+#edit-table input[aria-invalid="true"] { border-color: var(--danger); outline: 1px solid var(--danger); }
+
+button.mark {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-right: 10px;
+  vertical-align: middle;
+  border-radius: 3px;
+  background: var(--surface);
+}
+button.mark[aria-pressed="true"] { background: var(--highlight); border-color: #8fcfa4; }
+
+tr.highlight td { background: var(--highlight); }
+tr.monday td { font-weight: 700; }
+tr td.tint, tr.highlight td.tint { background: var(--tint); }
+
+kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 3px; padding: 0 5px; background: var(--surface); }
+
+.print-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.sheet { background: #fff; color: #000; border: 1px solid var(--border); padding: 18px; margin-bottom: 24px; }
+.sheet-head { min-height: 24mm; margin-bottom: 8px; }
+
+#print-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+#print-table th, #print-table td { border: 1px solid #000; padding: 0 6px; height: 9mm; text-align: center; }
+#print-table th { font-weight: 700; }
+#print-table td:first-child { white-space: nowrap; text-align: left; }
+#print-table tr.total-row td { border: none; }
+#print-table tr.total-row td:first-child { border: 1px solid #000; font-weight: 700; }
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+
+  .no-print, .app-header, #view-setup, #view-edit { display: none !important; }
+
+  body { background: #fff; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .sheet { border: none; padding: 0; margin: 0; }
+
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+}
